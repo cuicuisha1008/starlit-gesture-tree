@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星光情书 · 圣诞篇 · 轻触版</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
+  <style>
+    :root { --ink: #f3ecff; --soft: rgba(243, 236, 255, 0.65); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #07061a; color: var(--ink);
+      font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; }
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; }
+    #video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    .record-layout #stage { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(100vw, 177.77778vh); height: min(100vh, 56.25vw); }
+    #recording { position: fixed; top: 14px; right: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 65vw; padding: 7px 10px; border-radius: 14px; background: rgba(16,12,40,.78); font-size: 13px; }
+    #recording[hidden] { display: none; }
+    #recording button, #recordDownloads a { padding: 6px 10px; background: #302543; color: #fff3db; border: 1px solid #8a7696; border-radius: 999px; cursor: pointer; font: inherit; text-decoration: none; }
+    #recording label { white-space: nowrap; }
+    #recordDownloads { display: flex; gap: 6px; }
+    #recordStatus:empty, #recordDownloads:empty { display: none; }
+    #start { position: fixed; inset: 0; display: grid; place-items: center; transition: opacity .8s ease; }
+    #start.gone { opacity: 0; pointer-events: none; }
+    .card { text-align: center; padding: 44px 56px; border-radius: 28px;
+      background: rgba(30, 22, 70, 0.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(220, 200, 255, 0.18);
+      box-shadow: 0 0 80px rgba(170, 130, 255, 0.18), inset 0 0 30px rgba(255, 255, 255, 0.04); }
+    .card h1 { font-family: "Songti SC", "STSong", serif; font-weight: 400; font-size: 44px; letter-spacing: .18em;
+      text-shadow: 0 0 18px rgba(255, 220, 160, .55), 0 0 42px rgba(200, 160, 255, .35); }
+    .card .sub { margin-top: 10px; font-size: 14px; letter-spacing: .5em; color: var(--soft); }
+    .card .en { margin-top: 4px; font-size: 12px; letter-spacing: .3em; color: rgba(243,236,255,.35); font-style: italic; }
+    .card button { margin-top: 34px; padding: 13px 34px; border-radius: 999px; border: 1px solid rgba(255, 225, 170, .55);
+      background: linear-gradient(135deg, rgba(255, 200, 130, .22), rgba(220, 150, 255, .22));
+      color: #fff6e6; font-size: 16px; letter-spacing: .15em; cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 210, 140, .25); transition: transform .2s, box-shadow .2s; }
+    .card button:hover { transform: translateY(-1px); box-shadow: 0 0 36px rgba(255, 210, 140, .45); }
+    .card button:disabled { opacity: .5; cursor: default; }
+    .card .status { margin-top: 16px; min-height: 18px; font-size: 13px; color: var(--soft); }
+
+    #hint { position: fixed; left: 50%; bottom: 7vh; transform: translateX(-50%); padding: 10px 24px; border-radius: 999px;
+      font-size: 17px; letter-spacing: .12em; color: #fff8ee; white-space: nowrap; pointer-events: none;
+      background: rgba(20, 14, 50, .32); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 0 12px rgba(255, 220, 170, .6); transition: opacity .6s ease; }
+    #hint.hidden, #hint.empty { opacity: 0; }
+
+    #fps { position: fixed; bottom: 10px; left: 12px; font: 12px ui-monospace, Menlo, monospace; color: rgba(255,255,255,.6);
+      pointer-events: none; display: none; }
+    #fps.on { display: block; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DP6yqekk.js"></script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <video id="video" playsinline muted></video>
+
+  <div id="start">
+    <div class="card">
+      <h1>星光情书</h1>
+      <div class="sub">圣 诞 篇</div>
+      <div class="en">Starlit Letter</div>
+      <button id="startBtn">点亮这个圣诞 ✨</button>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <div id="hint" class="empty"></div>
+  <div id="recording" hidden>
+    <label><input id="recordMic" type="checkbox"> 录人声</label>
+    <button id="recordBtn" type="button">录双轨 · 60 帧</button>
+    <span id="recordStatus" role="status"></span><span id="recordDownloads"></span>
+  </div>
+  <div id="fps"></div>
+
+</body>
+</html>
